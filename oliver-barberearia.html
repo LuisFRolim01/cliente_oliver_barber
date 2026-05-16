@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Oliver Barberearia — Onde o estilo encontra a precisão. Barbearia premium em sua cidade.">
+<title>Oliver Barberearia — Mais do que um corte.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ RESET & BASE ============ */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9952A;
+    --gold-light: #E8B84B;
+    --gold-pale: rgba(201,149,42,0.15);
+    --black: #0A0A0A;
+    --charcoal: #111111;
+    --charcoal-2: #1A1A1A;
+    --charcoal-3: #222222;
+    --white: #F5F0E8;
+    --white-dim: rgba(245,240,232,0.6);
+    --white-faint: rgba(245,240,232,0.15);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ============ CUSTOM CURSOR ============ */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,149,42,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94), width 0.2s, height 0.2s, opacity 0.2s;
+  }
+  .cursor-ring.hovered { width: 60px; height: 60px; opacity: 0.4; }
+
+  /* ============ NOISE OVERLAY ============ */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9997;
+    opacity: 0.4;
+  }
+
+  /* ============ SCROLLBAR ============ */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.5s ease, padding 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(201,149,42,0.1);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .nav-logo-img {
+    width: 42px; height: 42px;
+    object-fit: contain;
+  }
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .nav-logo-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+  .nav-logo-sub {
+    font-family: var(--font-body);
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 44px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white-dim);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 28px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: none;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: none;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--white);
+    transition: all 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: all; }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 8vw, 70px);
+    letter-spacing: 6px;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ============ HERO ============ */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 100px;
+  }
+
+  .hero-video-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .hero-video-bg video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35) saturate(0.7);
+  }
+  .hero-video-fallback {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(160deg, #0A0A0A 0%, #1a1208 40%, #0A0A0A 100%);
+  }
+
+  /* Cinematic barber silhouette illustration */
+  .hero-illustration {
+    position: absolute;
+    right: 0; bottom: 0;
+    width: 55%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .hero-illustration svg { width: 100%; height: 100%; }
+
+  .hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(10,10,10,0.98) 0%,
+      rgba(10,10,10,0.7) 45%,
+      rgba(10,10,10,0.1) 100%
+    );
+    z-index: 2;
+  }
+  .hero-gradient-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(to top, var(--black), transparent);
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 0 60px;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-eyebrow-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-eyebrow span {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10vw, 150px);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+  .hero-title span {
+    display: block;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-serif);
+    font-size: clamp(16px, 2vw, 22px);
+    font-style: italic;
+    color: var(--white-dim);
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 44px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    color: var(--white-dim);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .btn-ghost:hover { color: var(--white); }
+  .btn-ghost-arrow {
+    width: 28px; height: 1px;
+    background: currentColor;
+    position: relative;
+    transition: width 0.3s;
+  }
+  .btn-ghost-arrow::after {
+    content: '';
+    position: absolute;
+    right: 0; top: -3px;
+    border: 3px solid transparent;
+    border-left-color: currentColor;
+    border-bottom-color: currentColor;
+    width: 7px; height: 7px;
+    border-top: none;
+    border-right: none;
+    transform: rotate(-45deg) translate(2px, -2px);
+  }
+  .btn-ghost:hover .btn-ghost-arrow { width: 44px; }
+
+  .hero-scroll-indicator {
+    position: absolute;
+    bottom: 36px; right: 60px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.4s forwards;
+  }
+  .hero-scroll-text {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    writing-mode: vertical-lr;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ============ SECTION BASE ============ */
+  section { position: relative; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .section-label-line {
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+  .section-label span {
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ============ MARQUEE DIVIDER ============ */
+  .marquee-divider {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--black);
+    padding: 0 40px;
+  }
+  .marquee-dot {
+    color: rgba(0,0,0,0.3);
+    margin: 0 10px;
+  }
+
+  /* ============ ABOUT ============ */
+  #about {
+    padding: 140px 60px;
+    background: var(--charcoal);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .about-left { }
+  .about-title {
+    font-family: var(--font-display);
+    font-size: clamp(54px, 7vw, 100px);
+    line-height: 0.88;
+    letter-spacing: 3px;
+    margin-bottom: 48px;
+  }
+  .about-title em {
+    font-style: normal;
+    color: var(--gold);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.7em;
+  }
+  .about-body {
+    font-size: 15px;
+    line-height: 2;
+    color: var(--white-dim);
+    max-width: 500px;
+    margin-bottom: 48px;
+  }
+  .about-stats {
+    display: flex;
+    gap: 48px;
+  }
+  .about-stat {}
+  .about-stat-num {
+    font-family: var(--font-display);
+    font-size: 52px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .about-stat-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    margin-top: 6px;
+  }
+  .about-right {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%);
+  }
+  .about-img-frame {
+    position: relative;
+  }
+  .about-img-frame::before {
+    content: '';
+    position: absolute;
+    top: -16px; right: -16px;
+    bottom: 16px; left: 16px;
+    border: 1px solid var(--gold);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .about-img-accent {
+    position: absolute;
+    bottom: -30px; left: -30px;
+    width: 55%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 4px solid var(--charcoal);
+    filter: grayscale(30%);
+  }
+  .about-img-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(145deg, #1a1a1a 0%, #222 40%, #111 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, rgba(201,149,42,0.08) 0%, transparent 60%);
+  }
+
+  /* ============ SERVICES ============ */
+  #services {
+    padding: 140px 60px;
+    background: var(--black);
+  }
+  .services-header {
+    max-width: 1400px;
+    margin: 0 auto 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .services-title {
+    font-family: var(--font-display);
+    font-size: clamp(54px, 7vw, 100px);
+    letter-spacing: 3px;
+    line-height: 0.88;
+  }
+  .services-intro {
+    max-width: 360px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--white-dim);
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-style: italic;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--charcoal-2);
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease;
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: var(--charcoal-3); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 32px;
+    margin-bottom: 28px;
+    display: block;
+  }
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 72px;
+    color: var(--white-faint);
+    line-height: 1;
+    position: absolute;
+    top: 20px; right: 24px;
+    letter-spacing: -2px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: rgba(201,149,42,0.12); }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 30px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--white-dim);
+    margin-bottom: 28px;
+  }
+  .service-price {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .service-duration {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--white-faint);
+    margin-left: 8px;
+    font-weight: 400;
+  }
+
+  /* ============ BARBERS ============ */
+  #barbers {
+    padding: 140px 60px;
+    background: var(--charcoal);
+  }
+  .barbers-header {
+    max-width: 1400px;
+    margin: 0 auto 80px;
+  }
+  .barbers-title {
+    font-family: var(--font-display);
+    font-size: clamp(54px, 7vw, 100px);
+    letter-spacing: 3px;
+    line-height: 0.88;
+    margin-bottom: 24px;
+  }
+
+  .barbers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .barber-card {
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .barber-img {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(40%) brightness(0.8);
+    transition: filter 0.5s ease, transform 0.6s ease;
+  }
+  .barber-img-placeholder {
+    width: 100%;
+    aspect-ratio: 2/3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.6s ease;
+  }
+  .barber-card:hover .barber-img,
+  .barber-card:hover .barber-img-placeholder { transform: scale(1.04); filter: grayscale(0%) brightness(0.9); }
+  .barber-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.2) 50%, transparent 100%);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .barber-role {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .barber-name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .barber-specialty {
+    font-size: 12px;
+    color: var(--white-dim);
+    margin-bottom: 16px;
+    font-style: italic;
+    font-family: var(--font-serif);
+  }
+  .barber-ig {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s 0.1s, transform 0.3s 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .barber-card:hover .barber-ig { opacity: 1; transform: translateY(0); }
+
+  /* ============ GALLERY ============ */
+  #gallery {
+    padding: 140px 60px;
+    background: var(--black);
+  }
+  .gallery-header {
+    max-width: 1400px;
+    margin: 0 auto 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .gallery-title {
+    font-family: var(--font-display);
+    font-size: clamp(54px, 7vw, 100px);
+    letter-spacing: 3px;
+    line-height: 0.88;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(3, 240px);
+    gap: 6px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+  }
+  .gallery-item:nth-child(1) { grid-column: 1/6; grid-row: 1/3; }
+  .gallery-item:nth-child(2) { grid-column: 6/9; grid-row: 1/2; }
+  .gallery-item:nth-child(3) { grid-column: 9/13; grid-row: 1/2; }
+  .gallery-item:nth-child(4) { grid-column: 6/10; grid-row: 2/3; }
+  .gallery-item:nth-child(5) { grid-column: 10/13; grid-row: 2/3; }
+  .gallery-item:nth-child(6) { grid-column: 1/5; grid-row: 3/4; }
+  .gallery-item:nth-child(7) { grid-column: 5/9; grid-row: 3/4; }
+  .gallery-item:nth-child(8) { grid-column: 9/13; grid-row: 3/4; }
+
+  .gallery-img-fill {
+    width: 100%; height: 100%;
+    background: var(--charcoal-2);
+    transition: transform 0.6s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-item:hover .gallery-img-fill { transform: scale(1.05); }
+
+  .gallery-img-fill svg { width: 100%; height: 100%; }
+
+  /* ============ TESTIMONIALS ============ */
+  #testimonials {
+    padding: 140px 60px;
+    background: var(--charcoal);
+    overflow: hidden;
+  }
+  .testimonials-header {
+    max-width: 1400px;
+    margin: 0 auto 80px;
+  }
+  .testimonials-title {
+    font-family: var(--font-display);
+    font-size: clamp(54px, 7vw, 100px);
+    letter-spacing: 3px;
+    line-height: 0.88;
+  }
+
+  .testimonials-track-wrap { overflow: hidden; }
+  .testimonials-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    animation: testimScroll 30s linear infinite;
+  }
+  .testimonials-track:hover { animation-play-state: paused; }
+
+  .testimonial-card {
+    background: var(--charcoal-2);
+    border: 1px solid rgba(201,149,42,0.1);
+    padding: 48px 44px;
+    width: 440px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .testimonial-quote {
+    font-family: var(--font-display);
+    font-size: 80px;
+    color: var(--gold);
+    line-height: 0.6;
+    margin-bottom: 24px;
+    opacity: 0.4;
+  }
+  .testimonial-text {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--white-dim);
+    margin-bottom: 32px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .testimonial-avatar {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+  .testimonial-name {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .testimonial-stars {
+    font-size: 11px;
+    color: var(--gold);
+    margin-top: 3px;
+    letter-spacing: 2px;
+  }
+
+  /* ============ BOOKING CTA ============ */
+  #booking {
+    padding: 160px 60px;
+    background: var(--black);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #booking::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,149,42,0.06) 0%, transparent 70%);
+  }
+  .booking-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .booking-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+  .booking-eyebrow span {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .booking-title {
+    font-family: var(--font-display);
+    font-size: clamp(60px, 10vw, 140px);
+    letter-spacing: 4px;
+    line-height: 0.88;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .booking-sub {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-style: italic;
+    color: var(--white-dim);
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .booking-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-whatsapp {
+    background: transparent;
+    border: 1px solid #25D366;
+    color: #25D366;
+    padding: 16px 44px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .btn-whatsapp:hover { background: #25D366; color: var(--black); }
+  .booking-bg-text {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 28vw;
+    color: rgba(255,255,255,0.02);
+    letter-spacing: -10px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(201,149,42,0.15);
+    padding: 80px 60px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1400px;
+    margin: 0 auto 60px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .footer-logo-img { width: 36px; height: 36px; object-fit: contain; }
+  .footer-logo-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 4px;
+  }
+  .footer-tagline {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--white-dim);
+    max-width: 300px;
+    margin-bottom: 28px;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 16px;
+  }
+  .social-icon {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--white-dim);
+    font-size: 14px;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .social-icon:hover { border-color: var(--gold); color: var(--gold); }
+
+  .footer-col-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+    color: var(--gold);
+  }
+  .footer-list { list-style: none; }
+  .footer-list li {
+    font-size: 13px;
+    color: var(--white-dim);
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  .footer-list a {
+    color: var(--white-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .footer-list a:hover { color: var(--gold); }
+
+  .footer-hours-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--white-dim);
+    margin-bottom: 8px;
+    gap: 16px;
+  }
+  .footer-hours-day { font-weight: 500; color: var(--white); }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+  .footer-gold-line {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  /* ============ SCROLL REVEAL ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+  @keyframes testimScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ============ BARBER PLACEHOLDER ART ============ */
+  .barber-placeholder {
+    width: 100%;
+    aspect-ratio: 2/3;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ============ LOGO SVG ============ */
+  .logo-svg-mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1100px) {
+    nav { padding: 24px 40px; }
+    nav.scrolled { padding: 16px 40px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { padding: 0 40px; }
+    .about-grid { grid-template-columns: 1fr; gap: 60px; }
+    .about-right { display: none; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .barbers-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item { grid-column: auto !important; grid-row: auto !important; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    #hero, .hero-content { padding: 0 24px; }
+    #about, #services, #barbers, #gallery, #testimonials, #booking { padding: 100px 24px; }
+    footer { padding: 60px 24px 30px; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .barbers-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hero-scroll-indicator { display: none; }
+    .booking-title { font-size: clamp(48px, 14vw, 90px); }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <!-- Oliver logo: two overlapping rectangles, gold -->
+    <svg class="logo-svg-mark" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="10" width="18" height="26" rx="1" fill="#C9952A"/>
+      <rect x="16" y="6" width="18" height="26" rx="1" fill="#C9952A" opacity="0.75"/>
+      <rect x="20" y="10" width="14" height="22" rx="1" fill="#C9952A"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">OLIVER</span>
+      <span class="nav-logo-sub">Barberearia</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#barbers">Barbeiros</a></li>
+    <li><a href="#gallery">Galeria</a></li>
+    <li><a href="#booking">Agendamento</a></li>
+  </ul>
+  <a href="https://wa.me/5511999999999" class="nav-cta" target="_blank">Agendar</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">Sobre</a>
+  <a href="#services" class="mobile-link">Serviços</a>
+  <a href="#barbers" class="mobile-link">Barbeiros</a>
+  <a href="#gallery" class="mobile-link">Galeria</a>
+  <a href="#booking" class="mobile-link">Agendamento</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-video-bg">
+    <div class="hero-video-fallback"></div>
+  </div>
+
+  <!-- Cinematic background art -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;z-index:1;" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="hg1" cx="75%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#C9952A" stop-opacity="0.08"/>
+        <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="hg2" cx="30%" cy="80%" r="50%">
+        <stop offset="0%" stop-color="#C9952A" stop-opacity="0.05"/>
+        <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#hg1)"/>
+    <rect width="1440" height="900" fill="url(#hg2)"/>
+    <!-- Abstract barber silhouette lines -->
+    <g opacity="0.06" stroke="#C9952A" stroke-width="1" fill="none">
+      <line x1="900" y1="100" x2="900" y2="800"/>
+      <line x1="920" y1="100" x2="920" y2="800"/>
+      <line x1="940" y1="150" x2="940" y2="800"/>
+      <line x1="860" y1="100" x2="860" y2="750"/>
+      <line x1="840" y1="120" x2="840" y2="700"/>
+      <circle cx="900" cy="200" r="80" opacity="0.5"/>
+      <!-- Barber chair silhouette -->
+      <rect x="820" y="450" width="160" height="20" rx="10"/>
+      <rect x="840" y="470" width="120" height="200" rx="10"/>
+      <rect x="810" y="640" width="180" height="15" rx="7"/>
+      <rect x="820" y="655" width="15" height="60" rx="7"/>
+      <rect x="965" y="655" width="15" height="60" rx="7"/>
+      <!-- Scissors icon -->
+      <g transform="translate(1100, 250) rotate(45)">
+        <circle cx="0" cy="-30" r="12"/>
+        <circle cx="0" cy="30" r="12"/>
+        <line x1="-5" y1="-18" x2="5" y2="18"/>
+        <line x1="5" y1="-18" x2="-5" y2="18"/>
+      </g>
+      <!-- Comb lines -->
+      <g transform="translate(1200, 400)">
+        <rect x="-40" y="-5" width="80" height="10" rx="5"/>
+        <rect x="-35" y="5" width="8" height="30" rx="4"/>
+        <rect x="-20" y="5" width="8" height="30" rx="4"/>
+        <rect x="-5" y="5" width="8" height="30" rx="4"/>
+        <rect x="10" y="5" width="8" height="30" rx="4"/>
+        <rect x="25" y="5" width="8" height="30" rx="4"/>
+      </g>
+    </g>
+    <!-- Vertical light beam -->
+    <rect x="850" y="0" width="2" height="900" fill="url(#hg1)" opacity="0.15"/>
+  </svg>
+
+  <div class="hero-gradient"></div>
+  <div class="hero-gradient-bottom"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>São Paulo — Est. 2019</span>
+    </div>
+    <h1 class="hero-title">
+      MAIS QUE<br>
+      <span>UM CORTE.</span>
+    </h1>
+    <p class="hero-subtitle">
+      Onde a precisão encontra o estilo. Uma experiência de barbearia premium criada para homens que se importam com os detalhes.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5511999999999" class="btn-primary" target="_blank">
+        <span>Agendar Agora</span>
+      </a>
+      <a href="#about" class="btn-ghost">
+        <div class="btn-ghost-arrow"></div>
+        Nossa História
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <span class="hero-scroll-text">Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-divider">
+  <div class="marquee-track">
+    <span class="marquee-item">HAIRCUT <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">BEARD TRIM <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">RAZOR SHAVE <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">PIGMENTATION <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">PREMIUM GROOMING <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">KIDS CUT <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">HAIRCUT <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">BEARD TRIM <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">RAZOR SHAVE <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">PIGMENTATION <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">PREMIUM GROOMING <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">KIDS CUT <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="section-label reveal">
+        <div class="section-label-line"></div>
+        <span>Nossa História</span>
+      </div>
+      <h2 class="about-title reveal reveal-delay-1">
+        CONFIANÇA<br>
+        SE <em>constrói</em><br>
+        NA CADEIRA.
+      </h2>
+      <p class="about-body reveal reveal-delay-2">
+        Oliver Barberearia nasceu de uma paixão simples: fazer cada cliente sair pela porta sentindo-se na melhor versão de si mesmo. Não somos apenas uma barbearia — somos um ritual. Um espaço onde o cuidado com os detalhes define tudo.
+      </p>
+      <p class="about-body reveal reveal-delay-2" style="margin-top: -24px;">
+        Combinamos técnicas clássicas com estética contemporânea. Cada corte é uma obra de precisão, executada com produtos premium e atenção obsessiva ao resultado final.
+      </p>
+      <div class="about-stats reveal reveal-delay-3">
+        <div class="about-stat">
+          <div class="about-stat-num">5+</div>
+          <div class="about-stat-label">Anos de Experiência</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">4K+</div>
+          <div class="about-stat-label">Clientes Satisfeitos</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">12</div>
+          <div class="about-stat-label">Especialistas</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-img-frame">
+        <!-- Cinematic barber illustration -->
+        <svg viewBox="0 0 480 640" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#111;">
+          <defs>
+            <radialGradient id="ag1" cx="40%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#C9952A" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ag2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="60%" stop-color="#111" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#111" stop-opacity="1"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="640" fill="#141414"/>
+          <rect width="480" height="640" fill="url(#ag1)"/>
+          <!-- Geometric barber pole pattern -->
+          <rect x="0" y="0" width="480" height="640" fill="none"/>
+          <!-- Abstract portrait -->
+          <ellipse cx="240" cy="180" rx="90" ry="110" fill="#1a1a1a" stroke="#C9952A" stroke-width="0.5" stroke-opacity="0.3"/>
+          <!-- Face abstraction -->
+          <ellipse cx="240" cy="155" rx="60" ry="70" fill="#222"/>
+          <!-- Shoulders -->
+          <path d="M100 320 Q240 280 380 320 L400 640 L80 640 Z" fill="#1a1a1a"/>
+          <!-- Arm with scissors -->
+          <line x1="310" y1="340" x2="360" y2="440" stroke="#C9952A" stroke-width="1.5" stroke-opacity="0.6"/>
+          <!-- Scissors -->
+          <g transform="translate(360,445) rotate(-20)" opacity="0.7">
+            <circle cx="-12" cy="-8" r="8" fill="none" stroke="#C9952A" stroke-width="1.5"/>
+            <circle cx="12" cy="8" r="8" fill="none" stroke="#C9952A" stroke-width="1.5"/>
+            <line x1="-6" y1="-3" x2="30" y2="-30" stroke="#C9952A" stroke-width="1.5"/>
+            <line x1="6" y1="3" x2="-30" y2="30" stroke="#C9952A" stroke-width="1.5"/>
+          </g>
+          <!-- Light beam -->
+          <polygon points="320,0 480,0 480,400 340,200" fill="#C9952A" opacity="0.03"/>
+          <!-- Decorative lines -->
+          <line x1="40" y1="560" x2="180" y2="560" stroke="#C9952A" stroke-width="0.5" opacity="0.4"/>
+          <line x1="40" y1="570" x2="140" y2="570" stroke="#C9952A" stroke-width="0.5" opacity="0.2"/>
+          <text x="44" y="600" font-family="'Bebas Neue', sans-serif" font-size="14" fill="#C9952A" opacity="0.5" letter-spacing="6">PRECISION CUT</text>
+          <rect width="480" height="640" fill="url(#ag2)"/>
+        </svg>
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" class="about-img-accent" style="position:absolute;bottom:-30px;left:-30px;width:45%;background:#0a0a0a;border:4px solid #111;">
+          <rect width="240" height="240" fill="#0d0d0d"/>
+          <rect x="20" y="20" width="200" height="200" fill="none" stroke="#C9952A" stroke-width="0.5" stroke-opacity="0.4"/>
+          <!-- Razor illustration -->
+          <g transform="translate(120,120) rotate(35)">
+            <rect x="-8" y="-80" width="16" height="120" rx="4" fill="#1a1a1a" stroke="#C9952A" stroke-width="0.8" stroke-opacity="0.6"/>
+            <rect x="-8" y="40" width="16" height="20" rx="3" fill="#C9952A" opacity="0.7"/>
+            <rect x="-4" y="-80" width="8" height="4" rx="2" fill="#C9952A" opacity="0.5"/>
+          </g>
+          <text x="120" y="218" font-family="'Bebas Neue', sans-serif" font-size="11" fill="#C9952A" opacity="0.4" letter-spacing="5" text-anchor="middle">OLIVER</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>O Que Fazemos</span>
+      </div>
+      <h2 class="services-title">SERVIÇOS</h2>
+    </div>
+    <p class="services-intro">Cada serviço é uma experiência cuidadosamente curada, do início ao fim.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-num">01</span>
+      <span class="service-icon">✂</span>
+      <div class="service-name">HAIRCUT</div>
+      <p class="service-desc">Corte personalizado com acabamento em navalha quente, toalha a vapor e aftershave artesanal. Incluindo aparado leve de barba.</p>
+      <div class="service-price">R$ 65 <span class="service-duration">/ 45 min</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-num">02</span>
+      <span class="service-icon">🪒</span>
+      <div class="service-name">BEARD TRIM</div>
+      <p class="service-desc">Barba modelada com navalha reta, óleos premium, toalhas quentes, loção calmante e massagem craniofacial.</p>
+      <div class="service-price">R$ 50 <span class="service-duration">/ 35 min</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-num">03</span>
+      <span class="service-icon">⚔</span>
+      <div class="service-name">RAZOR SHAVE</div>
+      <p class="service-desc">Barbear completo com navalha. Múltiplas camadas de toalha quente, creme de barbear premium e técnica de mestre.</p>
+      <div class="service-price">R$ 70 <span class="service-duration">/ 50 min</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-num">04</span>
+      <span class="service-icon">👑</span>
+      <div class="service-name">PREMIUM PACKAGE</div>
+      <p class="service-desc">Corte + Barba + Hidratação facial + Massagem. A experiência Oliver completa. Nossa experiência signature.</p>
+      <div class="service-price">R$ 150 <span class="service-duration">/ 90 min</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-num">05</span>
+      <span class="service-icon">◈</span>
+      <div class="service-name">PIGMENTATION</div>
+      <p class="service-desc">Micropigmentação capilar para restaurar a aparência de cabelo e definir linhas. Arte sobre a pele.</p>
+      <div class="service-price">R$ 200 <span class="service-duration">/ 120 min</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-num">06</span>
+      <span class="service-icon">★</span>
+      <div class="service-name">KIDS CUT</div>
+      <p class="service-desc">Corte infantil feito com cuidado, paciência e habilidade. Criando os futuros clientes de amanhã.</p>
+      <div class="service-price">R$ 40 <span class="service-duration">/ 30 min</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BARBERS -->
+<section id="barbers">
+  <div class="barbers-header reveal">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>A Equipe</span>
+    </div>
+    <h2 class="barbers-title">NOSSOS<br>BARBEIROS</h2>
+  </div>
+
+  <div class="barbers-grid">
+    <!-- Barber cards with illustrated portraits -->
+    <div class="barber-card reveal reveal-delay-1">
+      <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <defs><linearGradient id="bc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1c1c1c"/><stop offset="100%" stop-color="#0a0a0a"/></linearGradient></defs>
+        <rect width="300" height="450" fill="url(#bc1)"/>
+        <rect width="300" height="450" fill="none" stroke="#C9952A" stroke-width="0.3" stroke-opacity="0.2"/>
+        <ellipse cx="150" cy="140" rx="60" ry="72" fill="#252525"/>
+        <ellipse cx="150" cy="125" rx="42" ry="50" fill="#2a2a2a"/>
+        <path d="M60 280 Q150 240 240 280 L260 450 L40 450Z" fill="#1e1e1e"/>
+        <rect x="130" y="180" width="40" height="100" rx="6" fill="#252525"/>
+        <line x1="0" y1="420" x2="120" y2="420" stroke="#C9952A" stroke-width="0.5" stroke-opacity="0.4"/>
+        <text x="20" y="442" font-family="monospace" font-size="9" fill="#C9952A" opacity="0.4" letter-spacing="3">@BARBEIRO</text>
+      </svg>
+      <div class="barber-overlay">
+        <div class="barber-role">Master Barber</div>
+        <div class="barber-name">RAFAEL SILVA</div>
+        <div class="barber-specialty">Fades & Textured Cuts</div>
+        <a href="#" class="barber-ig">✦ @rafaelsilva</a>
+      </div>
+    </div>
+
+    <div class="barber-card reveal reveal-delay-2">
+      <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <defs><linearGradient id="bc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#181612"/><stop offset="100%" stop-color="#0a0a0a"/></linearGradient></defs>
+        <rect width="300" height="450" fill="url(#bc2)"/>
+        <polygon points="0,0 300,0 300,450 0,450" fill="none"/>
+        <!-- Warm light -->
+        <polygon points="200,0 300,0 300,300" fill="#C9952A" opacity="0.05"/>
+        <ellipse cx="148" cy="138" rx="58" ry="70" fill="#201f1d"/>
+        <ellipse cx="148" cy="122" rx="40" ry="48" fill="#2a2825"/>
+        <path d="M62 278 Q148 238 238 278 L258 450 L42 450Z" fill="#1c1b19"/>
+        <line x1="180" y1="420" x2="300" y2="420" stroke="#C9952A" stroke-width="0.5" stroke-opacity="0.4"/>
+        <text x="200" y="442" font-family="monospace" font-size="9" fill="#C9952A" opacity="0.4" letter-spacing="3">@BARBEIRO</text>
+      </svg>
+      <div class="barber-overlay">
+        <div class="barber-role">Senior Barber</div>
+        <div class="barber-name">LUCAS MENDES</div>
+        <div class="barber-specialty">Classic Cuts & Beard Art</div>
+        <a href="#" class="barber-ig">✦ @lucasmendes</a>
+      </div>
+    </div>
+
+    <div class="barber-card reveal reveal-delay-3">
+      <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <defs><linearGradient id="bc3" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="100%" stop-color="#080808"/></linearGradient></defs>
+        <rect width="300" height="450" fill="url(#bc3)"/>
+        <polygon points="0,0 100,0 0,200" fill="#C9952A" opacity="0.04"/>
+        <ellipse cx="152" cy="142" rx="62" ry="74" fill="#222"/>
+        <ellipse cx="152" cy="126" rx="44" ry="52" fill="#2c2c2c"/>
+        <path d="M58 282 Q152 242 242 282 L262 450 L38 450Z" fill="#1a1a1a"/>
+        <!-- collar detail -->
+        <path d="M115 282 L152 310 L189 282" fill="none" stroke="#C9952A" stroke-width="0.7" stroke-opacity="0.35"/>
+      </svg>
+      <div class="barber-overlay">
+        <div class="barber-role">Barber & Tattoo Artist</div>
+        <div class="barber-name">GABRIEL COSTA</div>
+        <div class="barber-specialty">Razor Shaves & Skin Art</div>
+        <a href="#" class="barber-ig">✦ @gcosta.barber</a>
+      </div>
+    </div>
+
+    <div class="barber-card reveal reveal-delay-4">
+      <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <defs><linearGradient id="bc4" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#161616"/><stop offset="100%" stop-color="#0c0c0c"/></linearGradient></defs>
+        <rect width="300" height="450" fill="url(#bc4)"/>
+        <radialGradient id="bcr4" cx="50%" cy="30%" r="50%">
+          <stop offset="0%" stop-color="#C9952A" stop-opacity="0.07"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <rect width="300" height="450" fill="url(#bcr4)"/>
+        <ellipse cx="150" cy="140" rx="60" ry="72" fill="#202020"/>
+        <ellipse cx="150" cy="124" rx="42" ry="50" fill="#2a2a2a"/>
+        <path d="M60 280 Q150 240 240 280 L260 450 L40 450Z" fill="#181818"/>
+        <line x1="60" y1="400" x2="240" y2="400" stroke="#C9952A" stroke-width="0.5" stroke-opacity="0.2"/>
+      </svg>
+      <div class="barber-overlay">
+        <div class="barber-role">Junior Barber</div>
+        <div class="barber-name">MATHEUS REIS</div>
+        <div class="barber-specialty">Modern Cuts & Fades</div>
+        <a href="#" class="barber-ig">✦ @matheusreis_</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>Nosso Trabalho</span>
+      </div>
+      <h2 class="gallery-title">GALERIA</h2>
+    </div>
+    <a href="#" class="btn-ghost" style="color:var(--white-dim)">
+      <div class="btn-ghost-arrow"></div>
+      Ver Instagram
+    </a>
+  </div>
+
+  <div class="gallery-grid reveal">
+    <!-- Gallery items with artistic SVG fills -->
+    <div class="gallery-item">
+      <div class="gallery-img-fill">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="400" height="500" fill="#141414"/>
+          <radialGradient id="gg1" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#C9952A" stop-opacity="0.1"/><stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/></radialGradient>
+          <rect width="400" height="500" fill="url(#gg1)"/>
+          <!-- Fade cut lines -->
+          <g opacity="0.15" stroke="#C9952A" stroke-width="0.8" fill="none">
+            <path d="M0 400 Q200 360 400 400"/>
+            <path d="M0 380 Q200 340 400 380"/>
+            <path d="M0 360 Q200 320 400 360"/>
+            <path d="M0 340 Q200 300 400 340"/>
+          </g>
+          <ellipse cx="200" cy="180" rx="80" ry="95" fill="#1c1c1c"/>
+          <ellipse cx="200" cy="160" rx="58" ry="68" fill="#222"/>
+          <path d="M80 330 Q200 285 320 330 L340 500 L60 500Z" fill="#1a1a1a"/>
+          <text x="200" y="480" font-family="'Bebas Neue',sans-serif" font-size="18" fill="#C9952A" opacity="0.3" letter-spacing="10" text-anchor="middle">FADE</text>
+        </svg>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-fill">
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="300" height="240" fill="#111"/>
+          <!-- Clipper illustration -->
+          <g transform="translate(150,120)">
+            <rect x="-20" y="-70" width="40" height="100" rx="8" fill="#1e1e1e" stroke="#C9952A" stroke-width="0.8" stroke-opacity="0.5"/>
+            <rect x="-20" y="30" width="40" height="10" rx="3" fill="#C9952A" opacity="0.6"/>
+            <rect x="-22" y="-80" width="44" height="12" rx="3" fill="#C9952A" opacity="0.4"/>
+            <g fill="#C9952A" opacity="0.3">
+              <rect x="-18" y="-75" width="6" height="8" rx="1"/>
+              <rect x="-6" y="-75" width="6" height="8" rx="1"/>
+              <rect x="6" y="-75" width="6" height="8" rx="1"/>
+            </g>
+          </g>
+          <text x="150" y="220" font-family="'Bebas Neue',sans-serif" font-size="12" fill="#C9952A" opacity="0.35" letter-spacing="6" text-anchor="middle">PRECISION</text>
+        </svg>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-fill">
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="300" height="240" fill="#0d0d0d"/>
+          <radialGradient id="gg3" cx="60%" cy="40%" r="60%"><stop offset="0%" stop-color="#C9952A" stop-opacity="0.08"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+          <rect width="300" height="240" fill="url(#gg3)"/>
+          <!-- Interior lines -->
+          <line x1="0" y1="60" x2="300" y2="60" stroke="#C9952A" stroke-width="0.3" stroke-opacity="0.2"/>
+          <line x1="0" y1="180" x2="300" y2="180" stroke="#C9952A" stroke-width="0.3" stroke-opacity="0.2"/>
+          <line x1="100" y1="0" x2="100" y2="240" stroke="#C9952A" stroke-width="0.3" stroke-opacity="0.1"/>
+          <line x1="200" y1="0" x2="200" y2="240" stroke="#C9952A" stroke-width="0.3" stroke-opacity="0.1"/>
+          <!-- Barber chair -->
+          <rect x="100" y="80" width="100" height="10" rx="5" fill="#2a2a2a"/>
+          <rect x="110" y="90" width="80" height="90" rx="6" fill="#1e1e1e"/>
+          <rect x="90" y="160" width="120" height="8" rx="4" fill="#252525"/>
+          <rect x="95" y="168" width="8" height="30" rx="4" fill="#1e1e1e"/>
+          <rect x="197" y="168" width="8" height="30" rx="4" fill="#1e1e1e"/>
+          <text x="150" y="224" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#C9952A" opacity="0.35" letter-spacing="5" text-anchor="middle">THE CHAIR</text>
+        </svg>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-fill">
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="300" height="240" fill="#101010"/>
+          <!-- Beard art -->
+          <g transform="translate(150,100)">
+            <ellipse cx="0" cy="-20" rx="55" ry="65" fill="#191919"/>
+            <ellipse cx="0" cy="-30" rx="38" ry="48" fill="#212121"/>
+            <!-- Beard shape -->
+            <path d="M-50 40 Q-30 90 0 100 Q30 90 50 40 Q35 60 0 65 Q-35 60 -50 40Z" fill="#1c1c1c"/>
+            <!-- Mustache -->
+            <path d="M-25 15 Q-10 5 0 15 Q10 5 25 15 Q10 22 0 18 Q-10 22 -25 15Z" fill="#232323"/>
+          </g>
+          <text x="150" y="228" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#C9952A" opacity="0.35" letter-spacing="5" text-anchor="middle">BEARD ART</text>
+        </svg>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-fill">
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="300" height="240" fill="#0c0c0c"/>
+          <polygon points="300,0 300,240 0,240" fill="#C9952A" opacity="0.03"/>
+          <!-- Straight razor -->
+          <g transform="translate(150,120) rotate(-30)">
+            <rect x="-6" y="-90" width="12" height="140" rx="4" fill="#1c1c1c" stroke="#C9952A" stroke-width="0.8" stroke-opacity="0.5"/>
+            <path d="M-6,-90 L6,-90 L8,-50 L-8,-50Z" fill="#C9952A" opacity="0.6"/>
+            <rect x="-6" y="50" width="12" height="28" rx="3" fill="#2a2a2a"/>
+          </g>
+          <text x="150" y="228" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#C9952A" opacity="0.35" letter-spacing="5" text-anchor="middle">STRAIGHT RAZOR</text>
+        </svg>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-fill">
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="300" height="240" fill="#0e0e0e"/>
+          <radialGradient id="gg6" cx="30%" cy="50%" r="70%"><stop offset="0%" stop-color="#C9952A" stop-opacity="0.07"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+          <rect width="300" height="240" fill="url(#gg6)"/>
+          <!-- Oliver logo centered -->
+          <g transform="translate(110,70)">
+            <rect x="0" y="10" width="30" height="45" rx="2" fill="#C9952A"/>
+            <rect x="20" y="0" width="30" height="45" rx="2" fill="#C9952A" opacity="0.75"/>
+            <rect x="25" y="10" width="25" height="38" rx="2" fill="#C9952A"/>
+          </g>
+          <text x="150" y="168" font-family="'Bebas Neue',sans-serif" font-size="28" fill="#C9952A" opacity="0.6" letter-spacing="10" text-anchor="middle">OLIVER</text>
+          <text x="150" y="186" font-family="monospace" font-size="9" fill="#C9952A" opacity="0.3" letter-spacing="5" text-anchor="middle">BARBEREARIA</text>
+          <text x="150" y="228" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#C9952A" opacity="0.35" letter-spacing="5" text-anchor="middle">EST. 2019</text>
+        </svg>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-fill">
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="300" height="240" fill="#111"/>
+          <!-- Skin fade gradient lines -->
+          <defs><linearGradient id="gfade" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#C9952A" stop-opacity="0.2"/><stop offset="100%" stop-color="#C9952A" stop-opacity="0"/></linearGradient></defs>
+          <rect x="80" y="0" width="140" height="240" fill="url(#gfade)"/>
+          <ellipse cx="150" cy="100" rx="70" ry="90" fill="#1a1a1a"/>
+          <ellipse cx="150" cy="85" rx="50" ry="62" fill="#222"/>
+          <!-- Fade lines on sides -->
+          <g stroke="#C9952A" stroke-width="0.5" stroke-opacity="0.15" fill="none">
+            <path d="M80,200 Q100,180 110,120"/>
+            <path d="M88,210 Q108,190 118,130"/>
+            <path d="M220,200 Q200,180 190,120"/>
+            <path d="M212,210 Q192,190 182,130"/>
+          </g>
+          <text x="150" y="228" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#C9952A" opacity="0.35" letter-spacing="5" text-anchor="middle">SKIN FADE</text>
+        </svg>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-fill">
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="300" height="240" fill="#0a0a0a"/>
+          <!-- Interior/shop atmosphere -->
+          <rect x="0" y="0" width="300" height="140" fill="#131313"/>
+          <rect x="0" y="140" width="300" height="100" fill="#0d0d0d"/>
+          <!-- Mirror frames -->
+          <rect x="20" y="10" width="60" height="80" fill="none" stroke="#C9952A" stroke-width="0.7" stroke-opacity="0.4"/>
+          <rect x="120" y="10" width="60" height="80" fill="none" stroke="#C9952A" stroke-width="0.7" stroke-opacity="0.4"/>
+          <rect x="220" y="10" width="60" height="80" fill="none" stroke="#C9952A" stroke-width="0.7" stroke-opacity="0.4"/>
+          <!-- Counter -->
+          <rect x="0" y="130" width="300" height="15" fill="#1a1a1a"/>
+          <line x1="0" y1="130" x2="300" y2="130" stroke="#C9952A" stroke-width="0.5" stroke-opacity="0.4"/>
+          <!-- Lights -->
+          <circle cx="50" cy="4" r="3" fill="#C9952A" opacity="0.5"/>
+          <circle cx="150" cy="4" r="3" fill="#C9952A" opacity="0.5"/>
+          <circle cx="250" cy="4" r="3" fill="#C9952A" opacity="0.5"/>
+          <text x="150" y="228" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#C9952A" opacity="0.35" letter-spacing="5" text-anchor="middle">THE SHOP</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>O Que Dizem</span>
+    </div>
+    <h2 class="testimonials-title">DEPOIMENTOS</h2>
+  </div>
+
+  <div class="testimonials-track-wrap">
+    <div class="testimonials-track">
+      <!-- doubled for seamless loop -->
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Saí de lá sentindo que era a melhor versão de mim mesmo. Não é só um corte — é uma experiência completa.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div>
+            <div class="testimonial-name">Marcos Oliveira</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">A atenção aos detalhes é incomparável. O barbeiro entendeu exatamente o que eu queria sem nem precisar de muita explicação.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Ricardo Santos</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Ambiente incrível, profissionais top e resultado impecável. Oliver Barberearia é referência na cidade.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">F</div>
+          <div>
+            <div class="testimonial-name">Felipe Carvalho</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">O pacote premium foi transformador. Toalha quente, navalha, massagem — saí renovado. Vale cada centavo.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">André Pereira</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Nunca tinha sentido uma diferença tão grande depois de um corte. Profissionalismo de outro nível.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">T</div>
+          <div>
+            <div class="testimonial-name">Thiago Lima</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <!-- Duplicate -->
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Saí de lá sentindo que era a melhor versão de mim mesmo. Não é só um corte — é uma experiência completa.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div>
+            <div class="testimonial-name">Marcos Oliveira</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">A atenção aos detalhes é incomparável. O barbeiro entendeu exatamente o que eu queria sem nem precisar de muita explicação.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Ricardo Santos</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Ambiente incrível, profissionais top e resultado impecável. Oliver Barberearia é referência na cidade.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">F</div>
+          <div>
+            <div class="testimonial-name">Felipe Carvalho</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">O pacote premium foi transformador. Toalha quente, navalha, massagem — saí renovado. Vale cada centavo.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">André Pereira</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Nunca tinha sentido uma diferença tão grande depois de um corte. Profissionalismo de outro nível.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">T</div>
+          <div>
+            <div class="testimonial-name">Thiago Lima</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section id="booking">
+  <div class="booking-bg-text">OLIVER</div>
+  <div class="booking-eyebrow reveal">
+    <div class="booking-eyebrow-line"></div>
+    <span>Próximo Passo</span>
+    <div class="booking-eyebrow-line"></div>
+  </div>
+  <h2 class="booking-title reveal reveal-delay-1">PRONTO PARA<br><span style="color:var(--gold)">SEU CORTE?</span></h2>
+  <p class="booking-sub reveal reveal-delay-2">Reserve agora e experimente o padrão Oliver de excelência.</p>
+  <div class="booking-actions reveal reveal-delay-3">
+    <a href="https://wa.me/5511999999999" class="btn-primary" target="_blank">
+      <span>Agendar via WhatsApp</span>
+    </a>
+    <a href="https://wa.me/5511999999999" class="btn-whatsapp" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg class="footer-logo-img" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="10" width="18" height="26" rx="1" fill="#C9952A"/>
+          <rect x="16" y="6" width="18" height="26" rx="1" fill="#C9952A" opacity="0.75"/>
+          <rect x="20" y="10" width="14" height="22" rx="1" fill="#C9952A"/>
+        </svg>
+        <span class="footer-logo-name">OLIVER</span>
+      </div>
+      <p class="footer-tagline">Uma experiência premium de barbearia criada para homens que valorizam precisão, estilo e confiança.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-icon" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="TikTok">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.21 8.21 0 004.79 1.52V6.76a4.85 4.85 0 01-1.02-.07z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">NAVEGAÇÃO</div>
+      <ul class="footer-list">
+        <li><a href="#about">Sobre Nós</a></li>
+        <li><a href="#services">Serviços</a></li>
+        <li><a href="#barbers">Barbeiros</a></li>
+        <li><a href="#gallery">Galeria</a></li>
+        <li><a href="#booking">Agendar</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">HORÁRIOS</div>
+      <div class="footer-hours-item">
+        <span class="footer-hours-day">Seg – Sex</span>
+        <span>09:00 – 20:00</span>
+      </div>
+      <div class="footer-hours-item">
+        <span class="footer-hours-day">Sábado</span>
+        <span>09:00 – 18:00</span>
+      </div>
+      <div class="footer-hours-item">
+        <span class="footer-hours-day">Domingo</span>
+        <span>10:00 – 15:00</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">CONTATO</div>
+      <ul class="footer-list">
+        <li>Rua dos Barbeiros, 123<br>Vila Madalena, São Paulo – SP</li>
+        <li style="margin-top:12px;"><a href="tel:+5511999999999">(11) 99999-9999</a></li>
+        <li><a href="mailto:contato@oliverbarberearia.com.br">contato@oliverbarberearia.com.br</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 Oliver Barberearia. Todos os direitos reservados.</p>
+    <div class="footer-gold-line"></div>
+    <p class="footer-copy">Feito com precisão.</p>
+  </div>
+</footer>
+
+<script>
+  // ── Cursor ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .service-card, .barber-card, .gallery-item').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+  });
+
+  // ── Navbar scroll ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Mobile menu ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Parallax hero ──
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent && scrollY < window.innerHeight) {
+      heroContent.style.transform = `translateY(${scrollY * 0.35}px)`;
+      heroContent.style.opacity = 1 - scrollY / (window.innerHeight * 0.7);
+    }
+  });
+</script>
+</body>
+</html>
